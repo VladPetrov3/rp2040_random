@@ -6,7 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-static size_t commands_executed = 0;
+static size_t commands_executed = 0; // кол-во выполненных команд
 
 /* command implementations */
 static cli_status_t help_cmd(int argc, char **argv) {
@@ -37,12 +37,14 @@ static cli_status_t stats_cmd(int argc, char **argv) {
 
     snprintf(buf, sizeof(buf),
              "FreeRTOS heap free: %lu bytes\r\n", xPortGetFreeHeapSize());
+             //Возвращает размер свободной памяти
     hal_uart_send((uint8_t*)buf, strlen(buf));
 
     commands_executed++;
     return CLI_OK;
 }
 
+//init повторный для ядра ГСЧ 
 static cli_status_t rng_seed_cmd(int argc, char **argv) {
     (void)argc; (void)argv;
     hal_uart_send((uint8_t*)"Reseeding RNG...\r\n", 19);
@@ -52,6 +54,7 @@ static cli_status_t rng_seed_cmd(int argc, char **argv) {
     return CLI_OK;
 }
 
+//вывести N 32-битных слов в hex.
 static cli_status_t rng_u32_cmd(int argc, char **argv) {
     int count = 1;
     if (argc > 1) {
@@ -70,7 +73,7 @@ static cli_status_t rng_u32_cmd(int argc, char **argv) {
     commands_executed++;
     return CLI_OK;
 }
-
+//вывести N байт в hex
 static cli_status_t rng_bytes_cmd(int argc, char **argv) {
     int count = 16;
     if (argc > 1) {
