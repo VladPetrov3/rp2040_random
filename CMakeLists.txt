@@ -17,7 +17,6 @@ project(${ProjectName})
 pico_sdk_init()
 
 # Список всех исходных файлов
-# Список всех исходных файлов
 set(SOURCES
     hal/hal_uart.c
     hal/hal_adc.c  
@@ -31,7 +30,7 @@ set(SOURCES
 )
 add_executable(${PROJECT_NAME} ${SOURCES})
 
-# ПОДКЛЮЧАЕМ ЗАГОЛОВКИ
+#  Подключаем заголовки
 target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/app
     ${CMAKE_CURRENT_SOURCE_DIR}/hal
@@ -41,7 +40,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-# ЛИНКУЕМ БИБЛИОТЕКИ
+# линкуем библиотеки
 target_link_libraries(${PROJECT_NAME}
     pico_stdlib
     hardware_uart
@@ -55,6 +54,3 @@ target_link_libraries(${PROJECT_NAME}
 
 pico_set_program_name(${PROJECT_NAME} ${PROJECT_NAME})
 pico_add_extra_outputs(${PROJECT_NAME})
-# if you have anything in "lib" folder then uncomment below - remember to add a CMakeLists.txt
-# file to the "lib" directory
-#add_subdirectory(lib)
